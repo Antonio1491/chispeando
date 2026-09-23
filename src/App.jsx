@@ -17,9 +17,9 @@ function App() {
       <Navbar />
       <main className="flex-grow">
         <Hero />
-        <StatsBar />
         <Benefits />
         <Offerings />
+        <StatsBar />
         <WhyChooseUs />
         <Gallery />
         <Testimonials />

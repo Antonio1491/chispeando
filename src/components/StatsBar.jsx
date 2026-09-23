@@ -14,7 +14,7 @@ const StatsBar = () => {
     ];
 
     return (
-        <section className="bg-white border-b border-gray-100">
+        <section className="bg-white border-y border-gray-100">
             <div className="max-w-7xl mx-auto px-6 py-6 md:py-8">
                 <div className="flex flex-col md:flex-row items-center gap-6 md:gap-8">
                     {/* Mascota + frase */}

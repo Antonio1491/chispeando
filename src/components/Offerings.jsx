@@ -1,6 +1,6 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import { FlaskConical, Bot, Flower2, Sun } from 'lucide-react';
+import { FlaskConical, Sun, School, PartyPopper } from 'lucide-react';
 import MediaPlaceholder from './MediaPlaceholder';
 import WhatsAppIcon from './icons/WhatsAppIcon';
 import imgCiencia from '../assets/imagenes/curso_ciencia.webp';
@@ -10,29 +10,11 @@ const Offerings = () => {
     const programs = [
         {
             icon: FlaskConical,
-            title: 'Club de Ciencia Sabatino',
+            title: 'Curso de Ciencia Sabatino',
             description: 'Experimentos guiados al aire libre. Grupos por edades: Chispitas (4-6) y Científicos (7-10 años).',
             imgUrl: imgCiencia,
             tag: 'Ciencia',
             variant: 'kids',
-        },
-        {
-            icon: Bot,
-            title: 'Talleres de Robótica',
-            description: 'Principios de robótica sin pantallas: lógica, componentes físicos y mucha creatividad.',
-            imgUrl: imgRobotica,
-            tag: 'Tecnología',
-            variant: 'kids',
-        },
-        {
-            icon: Flower2,
-            title: 'Ciencia Botánica',
-            description: 'Un espacio íntimo para mamás e hijos: sembrar, observar y aprender juntos del mundo natural.',
-            imgUrl: null,
-            imgAlt: 'Mamá e hijo sembrando juntos en el jardín del club',
-            imgLabel: 'Foto: mamá e hijo sembrando juntos',
-            tag: 'Para mamás',
-            variant: 'moms',
         },
         {
             icon: Sun,
@@ -43,6 +25,25 @@ const Offerings = () => {
             imgLabel: 'Foto: reto STEAM de curso de temporada',
             tag: 'Temporada',
             variant: 'kids',
+        },
+        {
+            icon: School,
+            title: 'Viernes de Consejo Técnico Escolar',
+            description: 'Cuando no hay clases por CTE, tus hijos pasan el día explorando, experimentando y creando con nosotros.',
+            imgUrl: imgRobotica,
+            tag: 'Día sin clases',
+            variant: 'kids',
+        },
+        {
+            icon: PartyPopper,
+            title: 'Taller para Fiestas',
+            description: 'Lleva la ciencia a tu celebración: experimentos sorprendentes y actividades STEAM para los invitados.',
+            imgUrl: null,
+            imgAlt: 'Niños sorprendidos con un experimento de ciencia durante una fiesta de cumpleaños',
+            imgLabel: 'Foto: experimento en fiesta infantil',
+            tag: 'Fiestas',
+            variant: 'kids',
+            isNew: true,
         },
     ];
 
@@ -72,7 +73,12 @@ const Offerings = () => {
                                 className={`shrink-0 w-[80vw] sm:w-[320px] md:w-auto snap-center rounded-3xl overflow-hidden shadow-md hover:shadow-2xl transition-shadow border ${isMoms ? 'bg-orange-50 border-orange-100' : 'bg-bg-main border-gray-100'
                                     }`}
                             >
-                                <div className="h-48">
+                                <div className="h-48 relative">
+                                    {program.isNew && (
+                                        <span className="absolute top-3 right-3 z-10 bg-accent text-primary-dark text-xs font-extrabold uppercase tracking-wide px-3 py-1 rounded-full shadow-md">
+                                            ¡Nuevo!
+                                        </span>
+                                    )}
                                     {program.imgUrl ? (
                                         <img
                                             src={program.imgUrl}
