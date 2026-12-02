@@ -1,7 +1,6 @@
 import React from 'react';
-import { motion } from 'framer-motion';
-import { Atom, FlaskConical, Dna, Star, Leaf, Cpu } from 'lucide-react';
-import ScienceDoodle from './ScienceDoodle';
+import { motion, useReducedMotion } from 'framer-motion';
+import { FlaskConical, Leaf, Cpu } from 'lucide-react';
 import CloudWave from './CloudWave';
 import WhatsAppIcon from './icons/WhatsAppIcon';
 
@@ -11,22 +10,50 @@ const badges = [
     { icon: Cpu, label: 'Tecnología e IA' },
 ];
 
-const orbitIcons = [
-    { icon: Atom, className: 'top-[2%] right-[6%]', colorClassName: 'bg-accent text-primary-dark', size: 20, duration: 5 },
-    { icon: Dna, className: 'top-[38%] -right-3', colorClassName: 'bg-science text-primary-dark', size: 18, duration: 6, delay: 0.5 },
-    { icon: Star, className: 'bottom-[4%] left-[2%]', colorClassName: 'bg-white text-accent', size: 18, duration: 7, delay: 1 },
+// Stickers ilustrados (public/1-7.png) que orbitan a la niña. Los más grandes
+// van arriba/izquierda y los pequeños abajo para no tapar su rostro.
+const orbitStickers = [
+    { src: '/5.png', className: 'top-[0%] right-[2%] w-16 sm:w-20 md:w-24', duration: 5, drift: [0, -10, 0] },
+    { src: '/7.png', className: 'top-[6%] -left-2 w-20 sm:w-24 md:w-28', duration: 7, delay: 0.6, drift: [0, -8, 0] },
+    { src: '/6.png', className: 'top-[44%] -right-3 w-14 sm:w-16 md:w-20', duration: 6, delay: 0.3, drift: [0, -12, 0] },
+    { src: '/1.png', className: 'bottom-[8%] -left-1 w-14 sm:w-16 md:w-20', duration: 6.5, delay: 1, drift: [0, -9, 0] },
+    { src: '/3.png', className: 'bottom-[12%] right-0 w-12 sm:w-14 md:w-16', duration: 7.5, delay: 1.4, drift: [0, -8, 0] },
 ];
 
+// Decoración suelta sobre el fondo morado (solo pantallas amplias).
+const looseStickers = [
+    { src: '/2.png', className: 'top-[10%] left-[5%] w-24 opacity-60 hidden sm:block', duration: 8 },
+    { src: '/4.png', className: 'bottom-[16%] left-[46%] w-14 opacity-80 hidden lg:block', duration: 6, delay: 1.2 },
+];
+
+const Sticker = ({ src, className, duration, delay = 0, drift = [0, -14, 0], reduceMotion }) => (
+    <motion.img
+        src={src}
+        alt=""
+        aria-hidden="true"
+        width={96}
+        height={96}
+        decoding="async"
+        draggable={false}
+        animate={reduceMotion ? undefined : { y: drift }}
+        transition={{ repeat: Infinity, duration, ease: 'easeInOut', delay }}
+        className={`absolute z-10 pointer-events-none select-none drop-shadow-lg ${className}`}
+    />
+);
+
 const Hero = () => {
+    const reduceMotion = useReducedMotion();
+
     return (
         <section className="relative pt-28 pb-16 md:pt-40 md:pb-24 overflow-hidden bg-gradient-to-br from-primary via-[#3F2E86] to-deep-blue">
             {/* Background ambient blobs */}
             <div className="absolute top-0 left-0 w-96 h-96 bg-science/20 rounded-full blur-[120px] pointer-events-none"></div>
             <div className="absolute bottom-0 right-0 w-80 h-80 bg-accent/10 rounded-full blur-[100px] pointer-events-none"></div>
 
-            {/* Doodles científicos flotantes sueltos */}
-            <ScienceDoodle icon={Star} size={20} duration={6} className="top-[14%] left-[8%] hidden sm:block" colorClassName="text-accent/50" />
-            <ScienceDoodle icon={Leaf} size={22} duration={8} delay={1.2} className="top-[24%] left-[42%] hidden lg:block" colorClassName="text-white/25" />
+            {/* Stickers sueltos sobre el fondo */}
+            {looseStickers.map((sticker) => (
+                <Sticker key={sticker.src} reduceMotion={reduceMotion} {...sticker} />
+            ))}
 
             <div className="max-w-7xl mx-auto px-6 relative z-10 flex flex-col md:flex-row items-center gap-10 md:gap-8">
                 {/* Text Content */}
@@ -120,23 +147,15 @@ const Hero = () => {
                             className="absolute inset-0 -z-10 m-auto w-[75%] h-[75%] rounded-full border border-white/15 animate-spin-slow-reverse"
                         ></div>
 
-                        {/* Iconos orbitando la niña */}
-                        {orbitIcons.map(({ icon: Icon, className, colorClassName, size, duration, delay }) => (
-                            <motion.div
-                                key={className}
-                                aria-hidden="true"
-                                animate={{ y: [0, -10, 0] }}
-                                transition={{ repeat: Infinity, duration, ease: 'easeInOut', delay }}
-                                className={`absolute z-10 flex items-center justify-center w-9 h-9 sm:w-10 sm:h-10 rounded-full shadow-lg ${colorClassName} ${className}`}
-                            >
-                                <Icon size={size} strokeWidth={2} />
-                            </motion.div>
+                        {/* Stickers orbitando a la niña */}
+                        {orbitStickers.map((sticker) => (
+                            <Sticker key={sticker.src} reduceMotion={reduceMotion} {...sticker} />
                         ))}
 
                         {/* Niña científica (foco principal) */}
                         <img
-                            src="/nina.png"
-                            alt="Niña sonriente vestida de científica, con bata blanca, lentes de laboratorio y un divertido gorro puntiagudo, lista para experimentar"
+                            src="/nina_navidad.png"
+                            alt="Niña científica con gorro navideño sosteniendo slime verde, lista para experimentar"
                             className="relative z-10 w-full h-full object-contain object-bottom drop-shadow-2xl"
                         />
                     </div>
