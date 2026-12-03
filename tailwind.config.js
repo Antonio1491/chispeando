@@ -26,6 +26,10 @@ export default {
           '40%': { opacity: '1', transform: 'scale(1) rotate(15deg)' },
           '100%': { opacity: '0', transform: 'scale(0.5) rotate(30deg)' },
         },
+        'snow-fall': {
+          from: { backgroundPosition: '0 0' },
+          to: { backgroundPosition: '0 400px' },
+        },
         wiggle: {
           '0%, 100%': { transform: 'rotate(0deg)' },
           '25%': { transform: 'rotate(-4deg)' },
@@ -35,6 +39,7 @@ export default {
       animation: {
         'sparkle-pop': 'sparkle-pop 0.6s ease-out forwards',
         wiggle: 'wiggle 0.4s ease-in-out 1',
+        'snow-fall': 'snow-fall 22s linear infinite',
         'spin-slow': 'spin 24s linear infinite',
         'spin-slow-reverse': 'spin 30s linear infinite reverse',
       },

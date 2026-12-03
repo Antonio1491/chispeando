@@ -1,6 +1,7 @@
 import React from 'react';
 import Navbar from './components/Navbar';
 import Hero from './components/Hero';
+import WinterCourse from './components/WinterCourse';
 import StatsBar from './components/StatsBar';
 import Benefits from './components/Benefits';
 import Offerings from './components/Offerings';
@@ -17,6 +18,7 @@ function App() {
       <Navbar />
       <main className="flex-grow">
         <Hero />
+        <WinterCourse />
         <Benefits />
         <Offerings />
         <StatsBar />

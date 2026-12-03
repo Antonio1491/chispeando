@@ -1,7 +1,8 @@
 import React, { useState, useEffect } from 'react';
-import { Menu, X, Sparkle } from 'lucide-react';
+import { Menu, X, Sparkle, Snowflake } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 import WhatsAppIcon from './icons/WhatsAppIcon';
+import { winterCourse, isWinterCourseActive } from '../data/winterCourse';
 
 const Navbar = () => {
     const [isOpen, setIsOpen] = useState(false);
@@ -27,6 +28,19 @@ const Navbar = () => {
                 scrolled || isOpen ? 'bg-primary-dark/95 backdrop-blur-md shadow-lg' : 'bg-transparent'
             }`}
         >
+            {isWinterCourseActive() && (
+                <a
+                    href={`#${winterCourse.anchor}`}
+                    className="flex items-center justify-center gap-2 bg-accent text-primary-dark text-xs sm:text-sm font-bold px-4 py-2 hover:bg-orange-500 transition-colors"
+                >
+                    <Snowflake size={14} className="shrink-0" />
+                    <span>
+                        {winterCourse.name} · 21 al 30 dic
+                        <span className="hidden sm:inline"> · {winterCourse.schedule}</span>
+                        <span className="underline ml-2 hidden sm:inline">Ver más</span>
+                    </span>
+                </a>
+            )}
             <div className="w-full max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
                 {/* Logo */}
                 <div className="flex items-center gap-2">
