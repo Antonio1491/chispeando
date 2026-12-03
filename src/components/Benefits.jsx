@@ -1,8 +1,8 @@
 import React from 'react';
 import { motion } from 'framer-motion';
 import { Users, Sun, Hand, Cpu } from 'lucide-react';
-import MediaPlaceholder from './MediaPlaceholder';
 import fotoFamilia from '../assets/imagenes/equipo.webp';
+import fotoExplorando from '../assets/imagenes/foto41412.jpeg';
 
 const Benefits = () => {
     const perks = [
@@ -66,11 +66,12 @@ const Benefits = () => {
                         viewport={{ once: true }}
                         className="w-full md:w-1/2"
                     >
-                        {/* TODO: reemplazar con foto real de un niño observando/experimentando de cerca */}
-                        <MediaPlaceholder
-                            alt="Niña observando con lupa un experimento de ciencia"
-                            label="Foto: niño explorando a su propio ritmo"
-                            ratio="4/3"
+                        <img
+                            src={fotoExplorando}
+                            alt="Niñas con bata de laboratorio concentradas en su experimento con goteros de colores"
+                            loading="lazy"
+                            decoding="async"
+                            className="w-full aspect-[4/3] object-cover rounded-3xl shadow-lg"
                         />
                     </motion.div>
                 </div>

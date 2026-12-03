@@ -1,14 +1,19 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import { Users, TreePine, FlaskConical, Heart } from 'lucide-react';
+import { Lightbulb, TreePine, FlaskConical, Heart } from 'lucide-react';
 import imgPatio from '../assets/imagenes/espacio_seguro.webp';
+import imgGrupoReducido from '../assets/imagenes/foto6161.jpeg';
+import imgExperimentos from '../assets/imagenes/WhatsApp Image 2026-12-02 at 5.09.39 PM.jpeg';
+import imgPadres from '../assets/imagenes/foto5152.jpeg';
 
 const WhyChooseUs = () => {
     const points = [
         {
-            icon: Users,
-            title: 'Grupos reducidos',
-            description: 'Atención personalizada para que cada niño explore a su ritmo.',
+            icon: Lightbulb,
+            title: 'Aprendizaje STEAM',
+            description: 'Ciencia, tecnología, ingeniería, arte y matemáticas que desarrollan la creatividad y el pensamiento crítico de tus hijos.',
+            image: imgGrupoReducido,
+            imageAlt: 'Niños programando un robot y construyendo con bloques en una actividad STEAM',
         },
         {
             icon: TreePine,
@@ -21,11 +26,15 @@ const WhyChooseUs = () => {
             icon: FlaskConical,
             title: 'Experimentos reales',
             description: 'Manos a la obra: ciencia y tecnología que se pueden tocar.',
+            image: imgExperimentos,
+            imageAlt: 'Niños con bata de laboratorio armando volcanes en charolas de colores',
         },
         {
             icon: Heart,
             title: 'Padres involucrados',
             description: 'Comunicamos avances y compartimos el proceso con la familia.',
+            image: imgPadres,
+            imageAlt: 'Facilitadores del club con un grupo de niños con bata de laboratorio y una bebé en brazos',
         },
     ];
 
