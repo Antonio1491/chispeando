@@ -13,7 +13,7 @@ const Offerings = () => {
         {
             icon: FlaskConical,
             title: 'Curso de Ciencia Sabatino',
-            description: 'Experimentos guiados al aire libre. Grupos por edades: Chispitas (4-6) y Científicos (7-10 años).',
+            description: 'Experimentos guiados al aire libre para niños de 4 a 10 años.',
             imgUrl: imgCiencia,
             tag: 'Ciencia',
             variant: 'kids',

@@ -67,7 +67,7 @@ const Hero = () => {
                         Donde la{' '}
                         <span
                             className="text-accent"
-                            style={{ WebkitTextStroke: '10px white', paintOrder: 'stroke fill', strokeLinejoin: 'round' }}
+                            style={{ WebkitTextStroke: '6px white', paintOrder: 'stroke fill', strokeLinejoin: 'round' }}
                         >
                             curiosidad
                         </span>{' '}
