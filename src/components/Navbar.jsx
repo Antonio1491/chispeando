@@ -16,7 +16,7 @@ const Navbar = () => {
 
     const navLinks = [
         { name: 'Inicio', href: '#' },
-        { name: 'Cada niño', href: '#cada-nino' },
+        { name: 'STEAM', href: '#cada-nino' },
         { name: 'Programas', href: '#programas' },
         { name: 'Por qué nosotros', href: '#porque-nosotros' },
     ];

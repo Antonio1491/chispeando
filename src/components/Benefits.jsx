@@ -1,12 +1,12 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import { Users, Sun, Hand, Cpu } from 'lucide-react';
+import { ShieldCheck, Sun, Hand, Cpu } from 'lucide-react';
 import fotoFamilia from '../assets/imagenes/equipo.webp';
 import fotoExplorando from '../assets/imagenes/foto41412.jpeg';
 
 const Benefits = () => {
     const perks = [
-        { icon: Users, label: 'Grupos reducidos' },
+        { icon: ShieldCheck, label: 'Espacio seguro' },
         { icon: Sun, label: 'Aire libre' },
         { icon: Hand, label: 'Aprendizaje práctico' },
         { icon: Cpu, label: 'Tecnología real' },
@@ -19,10 +19,10 @@ const Benefits = () => {
                     {/* Texto */}
                     <div className="w-full md:w-1/2">
                         <h2 className="text-3xl md:text-4xl font-bold font-heading text-primary-dark mb-4">
-                            Cada niño es <span className="text-primary">único y especial</span>
+                            Aprender con <span className="text-primary">STEAM</span>, jugando
                         </h2>
                         <p className="text-lg text-gray-600 mb-8 leading-relaxed">
-                            Diseñamos experiencias que despiertan la curiosidad natural de cada niño, a su propio ritmo.
+                            Ciencia, tecnología, ingeniería, arte y matemáticas en experiencias prácticas que despiertan la curiosidad natural de cada niño.
                         </p>
 
                         <div className="grid grid-cols-2 gap-4 mb-8">
