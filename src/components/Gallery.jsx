@@ -9,34 +9,39 @@ import imgRoboticaEquipo from '../assets/imagenes/IMG-20260401-WA0031.jpg';
 import imgCircuitosNinas from '../assets/imagenes/IMG-20260401-WA0034.jpg';
 import imgAmigasProyecto from '../assets/imagenes/IMG-20260401-WA0060.jpg';
 import imgTubosEnsayo from '../assets/imagenes/IMG-20250823-WA0037.jpg';
+import imgFiesta1 from '../assets/imagenes/foto5656.jpeg';
+import imgFiesta2 from '../assets/imagenes/foto4141.jpeg';
+import imgFiesta3 from '../assets/imagenes/foto5657.jpeg';
+import imgFiesta4 from '../assets/imagenes/foto5658.jpeg';
+import imgFiesta5 from '../assets/imagenes/foto41412.jpeg';
 
 const Gallery = () => {
     const trackRef = useRef(null);
 
     const items = [
         {
+            imgUrl: imgFiesta1,
+            alt: 'Niños con bata y googles mezclando líquidos en matraces alrededor de una mesa al aire libre',
+        },
+        {
+            imgUrl: imgFiesta2,
+            alt: 'Niños con bata de laboratorio vertiendo líquidos en vasos y matraces en mesas del jardín',
+        },
+        {
+            imgUrl: imgFiesta3,
+            alt: 'Facilitadora guiando a niños con bata que experimentan con charolas de colores y material de laboratorio',
+        },
+        {
+            imgUrl: imgFiesta4,
+            alt: 'Niños con bata y googles sosteniendo globos inflados con gas en un experimento',
+        },
+        {
+            imgUrl: imgFiesta5,
+            alt: 'Niñas con bata usando goteros de colores y matraces con líquidos en una mesa de experimentos',
+        },
+        {
             imgUrl: imgCircuitos,
             alt: 'Niño armando un circuito eléctrico simple con componentes reales',
-        },
-        {
-            alt: 'Niños observando un experimento de volcán casero',
-            label: 'Foto: experimento de volcán casero',
-        },
-        {
-            alt: 'Grupo de niños programando un robot educativo',
-            label: 'Foto: niños programando un robot',
-        },
-        {
-            alt: 'Niña mirando por un microscopio al aire libre',
-            label: 'Foto: niña usando un microscopio',
-        },
-        {
-            alt: 'Niños armando un kit de construcción STEAM en equipo',
-            label: 'Foto: kit de construcción en equipo',
-        },
-        {
-            alt: 'Familias reunidas en el día de puertas abiertas del club',
-            label: 'Foto: día de puertas abiertas',
         },
         {
             imgUrl: imgVolcanes,

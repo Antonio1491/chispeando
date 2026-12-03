@@ -4,7 +4,9 @@ import { FlaskConical, Sun, School, PartyPopper } from 'lucide-react';
 import MediaPlaceholder from './MediaPlaceholder';
 import WhatsAppIcon from './icons/WhatsAppIcon';
 import imgCiencia from '../assets/imagenes/curso_ciencia.webp';
-import imgRobotica from '../assets/imagenes/curso_robotica.webp';
+import imgCTE from '../assets/imagenes/foto8888.jpeg';
+import imgTemporada from '../assets/imagenes/foto32323.jpeg';
+import imgFiestas from '../assets/imagenes/foto5656.jpeg';
 
 const Offerings = () => {
     const programs = [
@@ -20,7 +22,7 @@ const Offerings = () => {
             icon: Sun,
             title: 'Cursos de Temporada',
             description: 'Verano, Pascua e Invierno llenos de descubrimientos, retos STEAM y nuevos amigos.',
-            imgUrl: null,
+            imgUrl: imgTemporada,
             imgAlt: 'Niños celebrando al terminar un reto de ciencia en curso de temporada',
             imgLabel: 'Foto: reto STEAM de curso de temporada',
             tag: 'Temporada',
@@ -30,7 +32,7 @@ const Offerings = () => {
             icon: School,
             title: 'Viernes de Consejo Técnico Escolar',
             description: 'Cuando no hay clases por CTE, tus hijos pasan el día explorando, experimentando y creando con nosotros.',
-            imgUrl: imgRobotica,
+            imgUrl: imgCTE,
             tag: 'Día sin clases',
             variant: 'kids',
         },
@@ -38,7 +40,7 @@ const Offerings = () => {
             icon: PartyPopper,
             title: 'Taller para Fiestas',
             description: 'Lleva la ciencia a tu celebración: experimentos sorprendentes y actividades STEAM para los invitados.',
-            imgUrl: null,
+            imgUrl: imgFiestas,
             imgAlt: 'Niños sorprendidos con un experimento de ciencia durante una fiesta de cumpleaños',
             imgLabel: 'Foto: experimento en fiesta infantil',
             tag: 'Fiestas',
