@@ -1,6 +1,15 @@
 import React from 'react';
 import { motion } from 'framer-motion';
 import WhatsAppIcon from './icons/WhatsAppIcon';
+import Sticker from './Sticker';
+
+// Cohete (futuro), átomo y matraz alrededor de la niña. Más pequeños que en el Hero
+// para no competir con el botón; el matraz solo aparece desde pantallas pequeñas hacia arriba.
+const orbitStickers = [
+    { src: '/6.png', className: 'top-[2%] -right-2 w-14 sm:w-16 md:w-20', duration: 6, drift: [0, -10, 0] },
+    { src: '/5.png', className: 'top-[10%] -left-3 w-12 sm:w-14 md:w-16', duration: 7, delay: 0.5, drift: [0, -8, 0] },
+    { src: '/1.png', className: 'bottom-[14%] -left-4 w-12 md:w-14 hidden sm:block', duration: 6.5, delay: 1, drift: [0, -9, 0] },
+];
 
 const FinalCTA = () => {
     return (
@@ -12,6 +21,9 @@ const FinalCTA = () => {
             {/* Resplandores decorativos */}
             <div className="absolute top-10 left-0 w-72 h-72 bg-science/10 rounded-full blur-[110px] pointer-events-none" />
             <div className="absolute bottom-0 right-0 w-80 h-80 bg-accent/10 rounded-full blur-[100px] pointer-events-none" />
+
+            {/* Sticker suelto sobre el fondo (solo pantallas amplias) */}
+            <Sticker src="/2.png" className="top-[8%] left-[4%] w-24 opacity-40 hidden lg:block" duration={8} />
 
             <div className="max-w-6xl mx-auto px-6 relative z-10 flex flex-col md:flex-row items-center gap-8 md:gap-10">
                 {/* Texto + CTA */}
@@ -59,11 +71,28 @@ const FinalCTA = () => {
                     <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
                         <div className="w-[75%] h-[75%] rounded-full bg-gradient-to-tr from-accent/25 via-science/20 to-white/5 blur-2xl"></div>
                     </div>
-                    <img
-                        src="/nina_3.png"
-                        alt="Niña con playera de Chispeando Ideas y bata de laboratorio vertiendo un líquido rojo en un vaso de precipitados durante un experimento"
-                        className="relative z-10 w-[230px] sm:w-[280px] md:w-[300px] lg:w-[340px] drop-shadow-2xl"
-                    />
+                    <div className="relative">
+                        {/* Anillos tipo órbita, más tenues que en el Hero */}
+                        <div
+                            aria-hidden="true"
+                            className="absolute inset-0 m-auto w-[110%] h-[90%] rounded-full border-2 border-dashed border-white/15 animate-spin-slow"
+                        ></div>
+                        <div
+                            aria-hidden="true"
+                            className="absolute inset-0 m-auto w-[85%] h-[70%] rounded-full border border-white/10 animate-spin-slow-reverse"
+                        ></div>
+
+                        {/* Stickers alrededor de la niña (en móvil solo los dos primeros) */}
+                        {orbitStickers.map((sticker) => (
+                            <Sticker key={sticker.src} {...sticker} />
+                        ))}
+
+                        <img
+                            src="/nina_3.png"
+                            alt="Niña con playera de Chispeando Ideas y bata de laboratorio vertiendo un líquido rojo en un vaso de precipitados durante un experimento"
+                            className="relative z-10 w-[230px] sm:w-[280px] md:w-[300px] lg:w-[340px] drop-shadow-2xl"
+                        />
+                    </div>
                 </motion.div>
             </div>
         </section>

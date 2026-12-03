@@ -1,7 +1,8 @@
 import React from 'react';
-import { motion, useReducedMotion } from 'framer-motion';
+import { motion } from 'framer-motion';
 import { FlaskConical, Leaf, Cpu } from 'lucide-react';
 import CloudWave from './CloudWave';
+import Sticker from './Sticker';
 import WhatsAppIcon from './icons/WhatsAppIcon';
 
 const badges = [
@@ -26,24 +27,7 @@ const looseStickers = [
     { src: '/4.png', className: 'bottom-[16%] left-[46%] w-14 opacity-80 hidden lg:block', duration: 6, delay: 1.2 },
 ];
 
-const Sticker = ({ src, className, duration, delay = 0, drift = [0, -14, 0], reduceMotion }) => (
-    <motion.img
-        src={src}
-        alt=""
-        aria-hidden="true"
-        width={96}
-        height={96}
-        decoding="async"
-        draggable={false}
-        animate={reduceMotion ? undefined : { y: drift }}
-        transition={{ repeat: Infinity, duration, ease: 'easeInOut', delay }}
-        className={`absolute z-10 pointer-events-none select-none drop-shadow-lg ${className}`}
-    />
-);
-
 const Hero = () => {
-    const reduceMotion = useReducedMotion();
-
     return (
         <section className="relative pt-28 pb-16 md:pt-40 md:pb-24 overflow-hidden bg-gradient-to-br from-primary via-[#3F2E86] to-deep-blue">
             {/* Background ambient blobs */}
@@ -52,7 +36,7 @@ const Hero = () => {
 
             {/* Stickers sueltos sobre el fondo */}
             {looseStickers.map((sticker) => (
-                <Sticker key={sticker.src} reduceMotion={reduceMotion} {...sticker} />
+                <Sticker key={sticker.src} {...sticker} />
             ))}
 
             <div className="max-w-7xl mx-auto px-6 relative z-10 flex flex-col md:flex-row items-center gap-10 md:gap-8">
@@ -149,7 +133,7 @@ const Hero = () => {
 
                         {/* Stickers orbitando a la niña */}
                         {orbitStickers.map((sticker) => (
-                            <Sticker key={sticker.src} reduceMotion={reduceMotion} {...sticker} />
+                            <Sticker key={sticker.src} {...sticker} />
                         ))}
 
                         {/* Niña científica (foco principal) */}
