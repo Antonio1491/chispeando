@@ -2,6 +2,7 @@ import React from 'react';
 import { motion } from 'framer-motion';
 import WhatsAppIcon from './icons/WhatsAppIcon';
 import Sticker from './Sticker';
+import { whatsappUrl } from '../data/contact';
 
 // Cohete (futuro), átomo y matraz alrededor de la niña. Más pequeños que en el Hero
 // para no competir con el botón; el matraz solo aparece desde pantallas pequeñas hacia arriba.
@@ -32,32 +33,43 @@ const FinalCTA = () => {
                         initial={{ opacity: 0, scale: 0.9 }}
                         whileInView={{ opacity: 1, scale: 1 }}
                         viewport={{ once: true }}
-                        className="text-4xl md:text-5xl font-bold font-heading text-white mb-6"
+                        className="text-3xl sm:text-4xl md:text-5xl font-bold font-heading text-white mb-6"
                     >
-                        El futuro de tu hijo comienza con una <span className="text-accent relative">chispa<svg className="absolute w-full h-3 -bottom-1 left-0 text-accent/40" viewBox="0 0 100 20" preserveAspectRatio="none"><path d="M0,10 Q50,20 100,10" fill="currentColor"/></svg></span>
+                        El futuro de tu hijo comienza con una <span className="text-accent relative">chispa<svg aria-hidden="true" className="absolute w-full h-3 -bottom-1 left-0 text-accent/40" viewBox="0 0 100 20" preserveAspectRatio="none"><path d="M0,10 Q50,20 100,10" fill="currentColor"/></svg></span> de curiosidad.
                     </motion.h2>
-                    <motion.p
+                    <motion.div
                         initial={{ opacity: 0, scale: 0.9 }}
                         whileInView={{ opacity: 1, scale: 1 }}
                         viewport={{ once: true }}
                         transition={{ delay: 0.1 }}
-                        className="text-xl text-white/80 mb-10"
+                        className="text-lg md:text-xl text-white/85 mb-8 space-y-3 leading-relaxed"
                     >
-                        Cupos limitados para nuestros cursos presenciales. ¡No dejes que se quede atrás!
-                    </motion.p>
-                    <motion.a
-                        href="https://wa.me/529994519579"
-                        target="_blank"
-                        rel="noopener noreferrer"
+                        <p>Cada pregunta puede convertirse en un descubrimiento y cada descubrimiento en una nueva forma de aprender.</p>
+                        <p>Conoce nuestro patio-laboratorio y descubre las experiencias que tenemos preparadas para los pequeños científicos.</p>
+                    </motion.div>
+                    <motion.div
                         initial={{ opacity: 0, y: 20 }}
                         whileInView={{ opacity: 1, y: 0 }}
                         viewport={{ once: true }}
                         transition={{ delay: 0.2 }}
-                        className="inline-flex items-center justify-center gap-2 min-h-[44px] bg-accent hover:bg-orange-500 text-primary-dark text-base md:text-lg px-6 md:px-8 py-2.5 md:py-4 rounded-full font-bold shadow-xl hover:shadow-2xl transform hover:-translate-y-1 transition-all"
+                        className="flex flex-col items-stretch gap-3 max-w-sm mx-auto md:mx-0"
                     >
-                        <WhatsAppIcon size={20} />
-                        Reservar lugar
-                    </motion.a>
+                        <a
+                            href="#programas"
+                            className="inline-flex items-center justify-center min-h-[44px] bg-accent hover:bg-orange-500 text-primary-dark text-base px-6 py-2.5 md:py-3.5 rounded-full font-bold shadow-xl hover:shadow-2xl transform hover:-translate-y-1 transition-all"
+                        >
+                            Conoce nuestros programas
+                        </a>
+                        <a
+                            href={whatsappUrl()}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="inline-flex items-center justify-center gap-2 min-h-[44px] border-2 border-white/40 hover:border-white text-white text-base px-5 py-2.5 md:py-3.5 rounded-full font-bold transition-all"
+                        >
+                            <WhatsAppIcon size={18} className="text-[#25D366] shrink-0" />
+                            Quiero conocer el club por WhatsApp
+                        </a>
+                    </motion.div>
                 </div>
 
                 {/* Foto: niña haciendo un experimento, refuerza confianza y marca */}

@@ -41,7 +41,7 @@ const WinterCourse = () => {
     const weekPrices = [prices.week1, prices.week2];
 
     return (
-        <section id={winterCourse.anchor} className="bg-white pt-6 pb-16 md:pb-20 scroll-mt-32">
+        <section id={winterCourse.anchor} className="bg-white pt-6 pb-16 md:pb-20">
             <div className="max-w-7xl mx-auto px-6">
                 <motion.div
                     initial={{ opacity: 0, y: 20 }}

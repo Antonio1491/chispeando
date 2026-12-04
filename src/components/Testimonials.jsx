@@ -1,7 +1,6 @@
 import React from 'react';
 import { motion } from 'framer-motion';
 import { Quote, ThumbsUp } from 'lucide-react';
-import CloudWave from './CloudWave';
 import Sticker from './Sticker';
 
 const Testimonials = () => {
@@ -20,7 +19,7 @@ const Testimonials = () => {
     ];
 
     return (
-        <section className="relative overflow-hidden pt-20 pb-28 md:pb-32 bg-bg-main">
+        <section id="familias" className="relative overflow-hidden py-20 bg-white">
             {/* Stickers sueltos en las esquinas (solo pantallas amplias) */}
             <Sticker src="/7.png" className="top-[8%] left-[4%] w-24 opacity-70 hidden lg:block" duration={8} />
             <Sticker src="/4.png" className="bottom-[22%] right-[5%] w-16 opacity-80 hidden lg:block" duration={6} delay={1} />
@@ -30,6 +29,10 @@ const Testimonials = () => {
                     <h2 className="text-3xl md:text-4xl font-bold font-heading text-primary-dark mb-4">
                         Lo que dicen <span className="text-primary">las familias</span>
                     </h2>
+                    <p className="max-w-2xl mx-auto text-lg text-gray-600 leading-relaxed mb-5">
+                        Cada pequeño vive una experiencia diferente, pero hay algo que compartimos: las ganas de descubrir.
+                        Conoce lo que las familias han vivido junto a nosotros.
+                    </p>
                     <span className="inline-flex items-center gap-1.5 bg-primary/10 border border-primary/20 text-primary text-xs sm:text-sm font-semibold px-3 py-1.5 rounded-full">
                         <ThumbsUp size={14} className="shrink-0" />
                         Recomendado por el 100 % · 9 opiniones en Facebook
@@ -43,10 +46,10 @@ const Testimonials = () => {
                             initial={{ opacity: 0, y: 20 }}
                             whileInView={{ opacity: 1, y: 0 }}
                             viewport={{ once: true }}
-                            className="shrink-0 w-[85vw] sm:w-[360px] md:w-auto snap-center bg-white p-8 rounded-3xl shadow-md border border-gray-100 relative"
+                            className="shrink-0 w-[85vw] sm:w-[360px] md:w-auto snap-center bg-bg-main p-6 sm:p-8 rounded-3xl shadow-md border border-gray-100 relative"
                         >
-                            <Quote className="absolute top-6 right-6 text-accent/20" size={36} />
-                            <p className="text-gray-700 italic mb-6 relative z-10">"{testimonial.text}"</p>
+                            <Quote aria-hidden="true" className="absolute top-6 right-6 text-accent/30" size={36} />
+                            <p className="text-gray-800 text-base md:text-lg leading-relaxed mb-6 relative z-10">"{testimonial.text}"</p>
                             <div className="flex items-center gap-3">
                                 <div
                                     aria-hidden="true"
@@ -55,16 +58,14 @@ const Testimonials = () => {
                                     {testimonial.name.charAt(0)}
                                 </div>
                                 <div>
-                                    <h4 className="font-bold text-primary-dark text-sm">{testimonial.name}</h4>
-                                    <span className="text-xs text-gray-500">{testimonial.role}</span>
+                                    <h3 className="font-bold text-primary-dark text-base">{testimonial.name}</h3>
+                                    <span className="text-sm text-gray-600">{testimonial.role}</span>
                                 </div>
                             </div>
                         </motion.div>
                     ))}
                 </div>
             </div>
-
-            <CloudWave fillClassName="fill-primary-dark" />
         </section>
     );
 };

@@ -3,11 +3,25 @@
 @tailwind utilities;
 
 @layer base {
+  html {
+    scroll-behavior: smooth;
+    /* Compensa la barra fija (+ cinta de promoción) al saltar a un ancla. */
+    scroll-padding-top: 7rem;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
   body {
     @apply bg-bg-main text-gray-800 font-sans;
   }
   h1, h2, h3, h4, h5, h6 {
     @apply font-heading;
+  }
+  :focus-visible {
+    outline: 3px solid #FC9C00;
+    outline-offset: 3px;
   }
 }
 

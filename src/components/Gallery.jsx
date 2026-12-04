@@ -91,6 +91,8 @@ const Gallery = () => {
     useEffect(() => {
         const track = trackRef.current;
         if (!track) return undefined;
+        // Quien pidió menos movimiento no recibe el desplazamiento automático (puede usar las flechas o deslizar).
+        if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return undefined;
 
         const speed = 0.6; // px por frame: desplazamiento suave y constante
         let rafId;
@@ -121,10 +123,10 @@ const Gallery = () => {
     };
 
     return (
-        <section className="py-20 bg-white">
+        <section id="momentos" aria-labelledby="momentos-titulo" className="py-20 bg-bg-main">
             <div className="max-w-7xl mx-auto px-6">
                 <div className="text-center mb-12">
-                    <h2 className="text-3xl md:text-4xl font-bold font-heading text-primary-dark mb-4">
+                    <h2 id="momentos-titulo" className="text-3xl md:text-4xl font-bold font-heading text-primary-dark mb-4">
                         Momentos de <span className="text-primary">nuestro club</span>
                     </h2>
                 </div>
@@ -153,22 +155,33 @@ const Gallery = () => {
                         onMouseLeave={resumeAutoScroll}
                         onTouchStart={pauseAutoScroll}
                         onTouchEnd={resumeAutoScrollAfterDelay}
+                        onFocus={pauseAutoScroll}
+                        onBlur={resumeAutoScroll}
+                        tabIndex={0}
+                        role="region"
+                        aria-label="Fotografías de las actividades del club"
                         className="flex gap-5 overflow-x-auto pb-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
                     >
-                        {loopItems.map((item, index) => (
+                        {loopItems.map((item, index) => {
+                            // La segunda vuelta existe solo para el loop visual: se oculta a lectores de pantalla.
+                            const isClone = index >= items.length;
+                            return (
                             <motion.div
                                 key={`${item.alt}-${index}`}
                                 data-gallery-card
+                                aria-hidden={isClone || undefined}
                                 initial={{ opacity: 0, scale: 0.96 }}
                                 whileInView={{ opacity: 1, scale: 1 }}
                                 viewport={{ once: true }}
                                 transition={{ delay: (index % items.length) * 0.06 }}
-                                className="shrink-0 w-[68vw] sm:w-[220px] lg:w-[205px] rounded-2xl overflow-hidden shadow-md ring-1 ring-black/5"
+                                className="shrink-0 w-[72vw] sm:w-[240px] lg:w-[250px] rounded-2xl overflow-hidden shadow-md ring-1 ring-black/5"
                             >
                                 {item.imgUrl ? (
                                     <img
                                         src={item.imgUrl}
-                                        alt={item.alt}
+                                        alt={isClone ? '' : item.alt}
+                                        width="400"
+                                        height="300"
                                         loading="lazy"
                                         decoding="async"
                                         className="w-full aspect-[4/3] object-cover"
@@ -178,7 +191,8 @@ const Gallery = () => {
                                     <MediaPlaceholder alt={item.alt} label={item.label} ratio="4/3" rounded="rounded-none" />
                                 )}
                             </motion.div>
-                        ))}
+                            );
+                        })}
                     </div>
                 </div>
             </div>

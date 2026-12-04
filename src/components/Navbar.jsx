@@ -3,6 +3,7 @@ import { Menu, X, Sparkle, Snowflake } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 import WhatsAppIcon from './icons/WhatsAppIcon';
 import { winterCourse, isWinterCourseActive } from '../data/winterCourse';
+import { whatsappUrl } from '../data/contact';
 
 const Navbar = () => {
     const [isOpen, setIsOpen] = useState(false);
@@ -16,10 +17,11 @@ const Navbar = () => {
     }, []);
 
     const navLinks = [
-        { name: 'Inicio', href: '#' },
-        { name: 'STEAM', href: '#cada-nino' },
+        { name: 'Inicio', href: '#inicio' },
+        { name: 'Nuestra historia', href: '#nuestra-historia' },
+        { name: 'Patio-laboratorio', href: '#patio-laboratorio' },
         { name: 'Programas', href: '#programas' },
-        { name: 'Por qué nosotros', href: '#porque-nosotros' },
+        { name: 'Familias', href: '#familias' },
     ];
 
     return (
@@ -48,7 +50,7 @@ const Navbar = () => {
                 </div>
 
                 {/* Desktop Menu */}
-                <div className="hidden md:flex items-center gap-8">
+                <div className="hidden md:flex items-center gap-6 lg:gap-8">
                     {navLinks.map((link) => (
                         <div key={link.name} className="relative group py-2">
                             <Sparkle
@@ -73,7 +75,7 @@ const Navbar = () => {
                             </a>
                         </div>
                     ))}
-                    <a href="https://wa.me/529994519579" target="_blank" rel="noopener noreferrer" className="min-h-[44px] bg-accent hover:bg-orange-500 text-primary-dark px-6 py-2 rounded-full font-bold shadow-md hover:shadow-lg transform hover:-translate-y-1 transition-all inline-flex items-center gap-2 text-center">
+                    <a href={whatsappUrl()} target="_blank" rel="noopener noreferrer" className="min-h-[44px] bg-accent hover:bg-orange-500 text-primary-dark px-6 py-2 rounded-full font-bold shadow-md hover:shadow-lg transform hover:-translate-y-1 transition-all inline-flex items-center gap-2 text-center">
                         <WhatsAppIcon size={18} />
                         Reservar lugar
                     </a>
@@ -82,7 +84,7 @@ const Navbar = () => {
                 {/* Mobile: CTA siempre visible + botón de menú */}
                 <div className="flex md:hidden items-center gap-3">
                     <a
-                        href="https://wa.me/529994519579"
+                        href={whatsappUrl()}
                         target="_blank"
                         rel="noopener noreferrer"
                         className="min-h-[44px] bg-accent text-primary-dark px-4 py-2 rounded-full font-bold text-sm shadow-md inline-flex items-center gap-1.5"
@@ -94,6 +96,8 @@ const Navbar = () => {
                         className="min-h-[44px] min-w-[44px] flex items-center justify-center text-white"
                         onClick={() => setIsOpen(!isOpen)}
                         aria-label={isOpen ? 'Cerrar menú' : 'Abrir menú'}
+                        aria-expanded={isOpen}
+                        aria-controls="menu-movil"
                     >
                         {isOpen ? <X size={28} /> : <Menu size={28} />}
                     </button>
@@ -104,6 +108,7 @@ const Navbar = () => {
             <AnimatePresence>
                 {isOpen && (
                     <motion.div
+                        id="menu-movil"
                         initial={{ opacity: 0, height: 0 }}
                         animate={{ opacity: 1, height: 'auto' }}
                         exit={{ opacity: 0, height: 0 }}
@@ -120,7 +125,7 @@ const Navbar = () => {
                                     {link.name}
                                 </a>
                             ))}
-                            <a href="https://wa.me/529994519579" target="_blank" rel="noopener noreferrer" className="min-h-[44px] bg-accent hover:bg-orange-500 text-primary-dark w-full py-3 rounded-xl font-bold shadow-md text-center flex items-center justify-center gap-2" onClick={() => setIsOpen(false)}>
+                            <a href={whatsappUrl()} target="_blank" rel="noopener noreferrer" className="min-h-[44px] bg-accent hover:bg-orange-500 text-primary-dark w-full py-3 rounded-xl font-bold shadow-md text-center flex items-center justify-center gap-2" onClick={() => setIsOpen(false)}>
                                 <WhatsAppIcon size={18} />
                                 Reservar lugar
                             </a>

@@ -3,6 +3,7 @@ import { motion } from 'framer-motion';
 import { FlaskConical, Sun, School, PartyPopper } from 'lucide-react';
 import MediaPlaceholder from './MediaPlaceholder';
 import WhatsAppIcon from './icons/WhatsAppIcon';
+import { whatsappUrl } from '../data/contact';
 import imgCiencia from '../assets/imagenes/curso_ciencia.webp';
 import imgCTE from '../assets/imagenes/foto8888.jpeg';
 import imgTemporada from '../assets/imagenes/foto32323.jpeg';
@@ -119,7 +120,7 @@ const Offerings = () => {
                 >
                     <p className="text-gray-600 mb-4">¿Ya sabes cuál programa es para tu hijo?</p>
                     <a
-                        href="https://wa.me/529994519579"
+                        href={whatsappUrl()}
                         target="_blank"
                         rel="noopener noreferrer"
                         className="inline-flex items-center justify-center gap-2 min-h-[44px] bg-accent hover:bg-orange-500 text-primary-dark text-base md:text-lg px-8 py-3 md:py-4 rounded-full font-bold shadow-xl hover:shadow-2xl transform hover:-translate-y-1 transition-all"

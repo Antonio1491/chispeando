@@ -1,15 +1,16 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import { FlaskConical, Leaf, Cpu, Snowflake } from 'lucide-react';
+import { FlaskConical, Leaf, Cpu } from 'lucide-react';
 import CloudWave from './CloudWave';
 import Sticker from './Sticker';
-import { winterCourse, isWinterCourseActive } from '../data/winterCourse';
+import { isWinterCourseActive } from '../data/winterCourse';
+import { whatsappUrl } from '../data/contact';
 import WhatsAppIcon from './icons/WhatsAppIcon';
 
 const badges = [
-    { icon: FlaskConical, label: 'Ciencia práctica' },
-    { icon: Leaf, label: 'Laboratorio al aire libre' },
-    { icon: Cpu, label: 'Tecnología e IA' },
+    { icon: FlaskConical, label: 'Ciencia y tecnología' },
+    { icon: Cpu, label: 'Aprendizaje STEAM' },
+    { icon: Leaf, label: 'Experiencias al aire libre' },
 ];
 
 // Stickers ilustrados (public/1-7.png) que orbitan a la niña. Los más grandes
@@ -25,7 +26,7 @@ const orbitStickers = [
 // Decoración suelta sobre el fondo morado (solo pantallas amplias).
 const looseStickers = [
     { src: '/2.png', className: 'top-[22%] left-[5%] w-24 opacity-60 hidden sm:block', duration: 8 },
-    { src: '/4.png', className: 'bottom-[16%] left-[46%] w-14 opacity-80 hidden lg:block', duration: 6, delay: 1.2 },
+    { src: '/4.png', className: 'bottom-[16%] left-[51%] w-14 opacity-80 hidden lg:block', duration: 6, delay: 1.2 },
 ];
 
 const Hero = () => {
@@ -33,7 +34,7 @@ const Hero = () => {
     const winterActive = isWinterCourseActive();
 
     return (
-        <section data-track-location="hero" className={`relative pb-16 md:pb-24 overflow-hidden ${winterActive ? 'pt-36 md:pt-48' : 'pt-28 md:pt-40'} bg-gradient-to-br from-primary via-[#3F2E86] to-deep-blue`}>
+        <section id="inicio" data-track-location="hero" className={`relative pb-16 md:pb-24 overflow-hidden ${winterActive ? 'pt-36 md:pt-48' : 'pt-28 md:pt-40'} bg-gradient-to-br from-primary via-[#3F2E86] to-deep-blue`}>
             {/* Background ambient blobs */}
             <div className="absolute top-0 left-0 w-96 h-96 bg-science/20 rounded-full blur-[120px] pointer-events-none"></div>
             <div className="absolute bottom-0 right-0 w-80 h-80 bg-accent/10 rounded-full blur-[100px] pointer-events-none"></div>
@@ -66,38 +67,31 @@ const Hero = () => {
                         initial={{ opacity: 0, y: 20 }}
                         animate={{ opacity: 1, y: 0 }}
                         transition={{ delay: 0.2, duration: 0.5 }}
-                        className="text-base sm:text-lg md:text-xl text-white/80 mb-5 max-w-lg"
+                        className="text-base sm:text-lg md:text-xl text-white/85 mb-6 max-w-xl leading-relaxed"
                     >
-                        Ciencia, tecnología y creatividad para niños de 4 a 10 años en nuestro laboratorio al aire libre.
+                        Somos un club de ciencia y tecnología para niñas y niños de 4 a 10 años. En nuestro patio-laboratorio al aire libre en Mérida, aprenden jugando, experimentando y creando experiencias STEAM.
                     </motion.p>
 
                     <motion.div
                         initial={{ opacity: 0, y: 20 }}
                         animate={{ opacity: 1, y: 0 }}
                         transition={{ delay: 0.3, duration: 0.5 }}
-                        className="flex flex-col lg:flex-row items-center gap-3 w-full max-w-[280px] sm:max-w-xs lg:max-w-none mx-auto lg:mx-0 lg:w-auto mb-6"
+                        className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 w-full max-w-xs sm:max-w-none mx-auto md:mx-0 sm:w-auto mb-6"
                     >
                         <a
-                            href={winterActive ? `#${winterCourse.anchor}` : '#programas'}
-                            className="w-full lg:w-auto inline-flex items-center justify-center gap-1.5 min-h-[44px] whitespace-nowrap bg-accent hover:bg-orange-500 text-primary-dark text-sm sm:text-base px-5 md:px-6 py-2.5 md:py-3.5 rounded-full font-bold shadow-xl hover:shadow-2xl transform hover:-translate-y-1 transition-all"
+                            href="#cada-nino"
+                            className="inline-flex items-center justify-center min-h-[44px] bg-accent hover:bg-orange-500 text-primary-dark text-sm sm:text-base px-6 py-2.5 md:py-3.5 rounded-full font-bold shadow-xl hover:shadow-2xl transform hover:-translate-y-1 transition-all"
                         >
-                            {winterActive ? (
-                                <>
-                                    <Snowflake size={18} className="shrink-0" />
-                                    Conoce Chispas de Invierno
-                                </>
-                            ) : (
-                                'Descubre nuestras clases'
-                            )}
+                            Conoce nuestro club
                         </a>
                         <a
-                            href="https://wa.me/529994519579"
+                            href={whatsappUrl()}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="w-full lg:w-auto inline-flex items-center justify-center gap-1.5 min-h-[44px] whitespace-nowrap border-2 border-white/40 hover:border-white text-white text-sm sm:text-base px-5 md:px-6 py-2.5 md:py-3.5 rounded-full font-bold transition-all"
+                            className="inline-flex items-center justify-center gap-2 min-h-[44px] border-2 border-white/40 hover:border-white text-white text-sm sm:text-base px-5 py-2.5 md:py-3.5 rounded-full font-bold transition-all"
                         >
                             <WhatsAppIcon size={18} className="text-[#25D366] shrink-0" />
-                            Escríbenos por WhatsApp
+                            Reserva tu lugar por WhatsApp
                         </a>
                     </motion.div>
 
