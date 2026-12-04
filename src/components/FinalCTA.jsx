@@ -13,7 +13,7 @@ const orbitStickers = [
 
 const FinalCTA = () => {
     return (
-        <section className="bg-primary-dark relative pt-20 pb-16 md:pb-0 overflow-hidden">
+        <section data-track-location="final-cta" className="bg-primary-dark relative pt-20 pb-16 md:pb-0 overflow-hidden">
             <div
                 aria-hidden="true"
                 className="absolute inset-0 bg-gradient-to-br from-primary-dark via-primary-dark to-primary opacity-90"
